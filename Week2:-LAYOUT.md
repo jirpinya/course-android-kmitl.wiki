@@ -52,25 +52,25 @@ LayoutParams:
 ```
 มี 2 แบบ
 1.แบบ Parent ="true"
-    android:layout_centerInParent : ตรงกลาง
-    android:layout_alignParentLeft : ชิดซ้าย
-    android:layout_alignParentRight : ชิดขวา
-    android:layout_alignParentTop : บนซ้าย
+    android:layout_centerInParent    : ตรงกลาง
+    android:layout_alignParentLeft   : ชิดซ้าย
+    android:layout_alignParentRight  : ชิดขวา
+    android:layout_alignParentTop    : บนซ้าย
     android:layout_alignParentBottom : ล่างซ้าย
-    android:layout_centerHorizontal : กึ่งกลางของจอในแบบแนวนอน
-    android:layout_centerVertical : กึ่งกลางของจอในแบบแนวตั้ง
+    android:layout_centerHorizontal  : กึ่งกลางของจอในแบบแนวนอน
+    android:layout_centerVertical    : กึ่งกลางของจอในแบบแนวตั้ง
 
 2.แบบ View (กำหนดตำแหน่ง โดยอ้างอิงจาก View อีกตัวหนึ่ง) 
     Ex: text2 ขอบซ้ายตรงกับ text1 android:id ="@id/text2" android:layout_alignLeft ="@id/text1"
 
     android:layout_alignBottom : ขอบล่างตรงกัน
-    android:layout_alignTop : ขอบบนตรงกัน
-    android:layout_alignLeft : ขอบซ้ายตรงกัน
-    android:layout_alignRight : ขอบขวาตรงกัน
-    android:layout_above : อยู่ด้านบน
-    android:layout_below : อยู่ด้านล่างของ
-    android:layout_toLeftOf : อยู่ซ้ายมือของ
-    android:layout_toRightOf : อยู่ขวามือของ
+    android:layout_alignTop    : ขอบบนตรงกัน
+    android:layout_alignLeft   : ขอบซ้ายตรงกัน
+    android:layout_alignRight  : ขอบขวาตรงกัน
+    android:layout_above       : อยู่ด้านบน
+    android:layout_below       : อยู่ด้านล่างของ
+    android:layout_toLeftOf    : อยู่ซ้ายมือของ
+    android:layout_toRightOf   : อยู่ขวามือของ
 
     #เว้นขอบ marginTop, marginLeft, marginRight
     Ex: android:layout_marginTop="16dp"
