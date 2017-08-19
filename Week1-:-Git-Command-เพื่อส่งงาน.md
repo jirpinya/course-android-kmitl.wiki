@@ -1,4 +1,4 @@
-**### การส่งงาน**
+# การส่งงาน
 
 ไฟล์ที่ห้าม Push ขึ้น Git เป็นอันขาด!!!
 ``` 
@@ -6,7 +6,7 @@
 ```
 Build โดยที่เราสามารถป้องกันไฟล์เหล่านี้ได้ โดยการกรอกชื่อไฟล์ที่ไม่ต้องการ Push ขึ้น Git ไว้ใน .gitignore
 
-### Git Command
+# Git Command
 ``` 
 git clone https://github.com/jirpinya/course-android-kmitl.git
 
