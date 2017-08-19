@@ -32,13 +32,15 @@ git push origin master             //Push ไฟล์ขึ้น Server
 
 
 ```
-**cd Desktop/**
-**git clone https://github.com/jirpinya/course-android-kmitl.git    **
->>>มันจะclone Floder course-android-kmitl ที่หน้าDesktop >>> สร้างFloderโปรเจคที่จะส่ง ก็อบไฟล์โปรเจคมาใส่
-**cd course-android-kmitl/**    >>>เข้าไปในโฟลเดอร์
-**git status **                 //แสดงไฟล์ที่ยังไม่ได้อัพ
-**git add .  **                 //Addไฟล์ทั้งหมด
-**git status**
-**git commit -m "Lab 02"**
-**git push origin master**
+cd Desktop/
+
+git clone https://github.com/jirpinya/course-android-kmitl.git 
+    >>> มันจะclone Floder course-android-kmitl ที่หน้าDesktop >>> สร้าง Floderโปรเจคที่จะส่ง ก็อบไฟล์โปรเจคมาใส่
+
+cd course-android-kmitl/    >>> เข้าไปในโฟลเดอร์
+git status                  //แสดงไฟล์ที่ยังไม่ได้อัพ
+git add .                   //Addไฟล์ทั้งหมด
+git status
+git commit -m "Lab 02"
+git push origin master
 ```
