@@ -3,7 +3,7 @@
    MainActivity.java    : จุดเริ่มต้นการทำงาน จะรันไฟล์ที่นี่
    activity_main.xml    : xml เป็นตัวสร้าง UI สำหรับครั้งแรก
    AndroidManifest.xml  : อธิบายพื้นฐานApp 
-                          (เพิ่มเพื่อใช้สำหรับแนวตั้งเท่านั้น >>> android:screenOrientation ="portrait")
+   (เพิ่มเพื่อใช้สำหรับแนวตั้งเท่านั้น >>> android:screenOrientation ="portrait")
 
 ✪ GRADLE : ตัวที่ทำให้ Source Code กับ Android Studio รู้จักกัน
    build.gradle(App) : บอกรายละเอียดต่างๆเกี่ยวกับApp
