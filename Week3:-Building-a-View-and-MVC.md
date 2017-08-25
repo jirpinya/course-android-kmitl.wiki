@@ -24,4 +24,21 @@ cd tools
 cd bin
 ./uiautomatorviewer
 ```
+ปัญหา **Blocking Operation !!** >>> ต้อง ให้ Blocking Operation ไปทำงานใน Background Thread แทน UI Thread เพราะจะทำให้เครื่องช้า และตัดทิ้งถ้ารันนานเกินไป
 
+### Asynchronous Techniques  
+- ที่จะทำบน Background Thread และ UI Thread ไม่ถูก Block
+- ได้แก่ Thread, AsyncTask, Loader, IntentService, JobScheduler, RxJava 
+
+### Android View
+- Widgets : สิ่งที่ Display บน Screen และผู้ใช้งานเห็น เช่น Button, TextView, EditText, ListView
+- Container views : เป็นกลุ่มของ View เช่น Button, TextView, EditText, ListView
+
+
+กด option enter เพื่อนให้ เพื่อให้text อยู่ใน string.xml >>> ทำให้ได้หลากหลายภาษา
+
+### แหล่ง Libraries ของ Andriod
+```
+https://android-arsenal.com/
+https://github.com/wasabeef/awesome-android-ui
+```
