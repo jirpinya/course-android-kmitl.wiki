@@ -1,0 +1,27 @@
+**FinalProject**
+```อย่างต่ำ 5 ฟังค์ชัน ควรไปดึงข้อมูลจากชาวโลก```
+```โปรแกรมตรวจ dryrun```
+
+## GUI Architecture of Android
+* **Single thread (Main Thread)** : Android มีแค่ 1 Thread ในการทำงานหนึ่งๆ <br>
+* **Event-driven** : แต่ละการใช้งานจะเข้าคิวไว้ รอ Single thread เรียกใช้งาน<br>
+* **Nestable components**: view ซ้อนกันได้ ** Layout ไม่ควรเกิน3-5 ชั้น<br>
+* **Model-View-Controller pattern** <br>
+
+## MVC
+* **Model** : ส่วนของ data ดึงข้อมูลมาแล้วเก็บไว้
+* **View** : เอาข้อมูลจาก Model มาแสดงผล (แต่ไม่มีหน้าที่ว่าจะแสดงเมื่อไหร่ จะเปิดก็ต่อเมื่อ Event Action จากผู้ใช้งาน) <br>
+             - View ทุกตัวจะถูก extend from View class <br>
+             - รูปแแบบ Tree ดังนั้นระดับชั้นอย่าเยอะ จะทำให้ทำงานช้า
+* **Controller** : ดักจับ Event ที่เกิดจากผู้ใช้งาน 
+
+เพิ่มเติม : android devices refresh the screen 60 times/second
+
+### ศึกษาโค้ดแอปอื่น
+```
+cd /Users/student/Library/Android/sdk
+cd tools
+cd bin
+./uiautomatorviewer
+```
+
