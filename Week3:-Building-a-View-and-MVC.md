@@ -68,3 +68,7 @@ https://github.com/wasabeef/awesome-android-ui
 ```
 $dryrun https://github.com/<yourname>/course-android-kmitl -p /lab/lab03/SimpleMyDot 
 ```
+
+***
+### เพิ่มเติมจากการทำHomeWork
+`dotView.invalidate();`    //update หน้าจอ
