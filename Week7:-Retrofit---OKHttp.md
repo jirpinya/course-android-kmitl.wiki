@@ -286,5 +286,5 @@ public class PostAdapter extends RecyclerView.Adapter<Holder>{
 
    RecyclerView recyclerView = (RecyclerView) findViewById(R.id.list);
    recyclerView.setLayoutManager(new GridLayoutManager(this,3));    //แบ่งซ้ายไปขวา 3 = 3 column (ถ้าเป็น Linear บนลงล่าง)
-   recyclerView.setAdapter(postAdapter);
+   recyclerView.setAdapter(postAdapter);  //ยัดPostAdapter ให้แสดงบน recyclerView
 ```
