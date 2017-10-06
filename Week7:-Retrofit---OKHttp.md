@@ -30,7 +30,7 @@ Background process: ทำอะไรไว้ข้างหลังได้
     compile 'com.squareup.retrofit2:converter-gson:2.3.0' 
 ```
 ## เชื่อมต่อ api ด้วย Retrofit
-### สร้าง class แบบ Interface
+### * สร้าง class แบบ Interface
 ```java
 public interface LazyInstagramApi {
     
@@ -43,7 +43,7 @@ public interface LazyInstagramApi {
 
 }
 ```
-### สร้างส่วนเชื่อมต่อ Retrofit สำหรับดึงข้อมูลจาก Api
+### * สร้างส่วนเชื่อมต่อ Retrofit สำหรับดึงข้อมูลจาก Api
 ในหน้า MainActivity
 ```java
     private void getUserProfile(String usrName) {
@@ -81,4 +81,105 @@ public interface LazyInstagramApi {
         });
     }
 ```
-เวลาเรียกดู  `getUserProfile("android");` ใน onCreate
+เวลาเรียกดู  `getUserProfile("nature");` ใน onCreate
+### แต่!!!! 
+จะเอามาเป็น String ยาวๆดังนั้นเปลี่ยน โดยการสร้าง class UserProfile โดยเป็น สิ่งที่เรียกต้องเป็น subset Json 
+
+**สร้าง class UserProfile**
+```java
+public class UserProfile {
+    private  String user;
+
+    public String getUser() {
+        return user;
+    }
+
+    public void setUser(String user) {
+        this.user = user;
+    }
+}
+```
+**ที่หน้า LazyInstagramApi**
+```java
+public interface LazyInstagramApi {
+
+    String BASE = "https://us-central1-retrofit-course.cloudfunctions.net";
+
+    @GET("/getProfile")
+    Call<UserProfile> getProfile(@Query("user") String user);
+    //จาก Call<String> getProfile(@Query("user") String userName);
+}
+```
+
+**ที่หน้า main**
+```java
+    private void getUserProfile(String usrName) {
+
+        OkHttpClient client = new OkHttpClient
+                                .Builder()
+                                .build();
+
+        Retrofit retrofit = new Retrofit.Builder()
+                                .baseUrl(LazyInstagramApi.BASE)
+                                .client(client)
+                                .addConverterFactory(
+                                        GsonConverterFactory.create())  
+                                        //แก้จาก ScalarsConverterFactory เป็น GsonConverterFactory
+                                .build();
+
+        //สร้างการเชื่อมต่อ = factory
+        LazyInstagramApi lazyInstagramApi
+                = retrofit.create(LazyInstagramApi.class);
+
+    //------------------------------------ แก้!!!! ------------------------------------//
+        Call<UserProfile> call = lazyInstagramApi.getProfile(usrName);
+        call.enqueue(new Callback<UserProfile>() {
+            @Override
+            public void onResponse(Call<UserProfile> call, Response<UserProfile> response) {
+                if (response.isSuccessful()) {
+                    UserProfile userProfile = response.body();
+                    TextView textName = (TextView) findViewById(R.id.textUser);
+                    textName.setText("@"+userProfile.getUser());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<UserProfile> call, Throwable t) {
+
+            }
+        });
+    //----------------------------------------------------------------------------------//
+
+    }
+```
+### * แสดงรูป Profile
+เพิ่ม build.gradle ของ Project
+```
+allprojects {
+     repositories {
+     jcenter()
+     mavenCentral()
+     maven { url 'https://maven.google.com' }
+}
+```
+เพิ่ม build.gradle ของ App
+```
+compile 'com.github.bumptech.glide:glide:4.1.1'
+annotationProcessor 'com.github.bumptech.glide:compiler:4.1.1' 
+```
+```java
+    @Override
+    public void onResponse(Call<UserProfile> call, Response<UserProfile> response) {
+        if (response.isSuccessful()) {
+            UserProfile userProfile = response.body();
+            TextView textName = (TextView) findViewById(R.id.textUser);
+            textName.setText("@"+userProfile.getUser());
+
+            //---------------------------------เพิ่ม------------------------------------//
+            ImageView imageProfile = (ImageView) findViewById(R.id.imageProfile);
+            Glide.with(MainActivity.this).load(userProfile.getUrlProfile()).into(imageProfile);
+
+        }
+    }
+```
+เพิ่ม UrlProfile ใน class UserProfile
