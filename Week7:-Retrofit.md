@@ -25,12 +25,12 @@ Background process: ทำอะไรไว้ข้างหลังได้
 ***
 
 # Workshop
-## ขออนญาติเชื่อมต่อ Internet ใน Manifest file<br>
+## - ขออนุญาติเชื่อมต่อ Internet ใน Manifest file<br>
 ```xml 
 <uses-permission android:name="android.permission.INTERNET"/> 
 ```
 
-## Add Retrofit Library เพื่อโหลดข้อมูลจาก Internet
+## - Add Retrofit Library เพื่อโหลดข้อมูลจาก Internet
 ```
 ใส่ใน dependencies ไฟล์ build.gradle(app)
     compile 'com.squareup.retrofit2:retrofit:2.3.0'
@@ -38,7 +38,7 @@ Background process: ทำอะไรไว้ข้างหลังได้
     compile 'com.squareup.retrofit2:converter-scalars:2.3.0'
     compile 'com.squareup.retrofit2:converter-gson:2.3.0' 
 ```
-## เชื่อมต่อ api ด้วย Retrofit
+## - เชื่อมต่อ api ด้วย Retrofit
 ### * สร้าง class แบบ Interface
 ```java
 public interface LazyInstagramApi {
@@ -162,7 +162,7 @@ public interface LazyInstagramApi {
 
     }
 ```
-### * แสดงรูป Profile
+## - แสดงรูป Profile
 เพิ่ม build.gradle ของ Project
 ```
 allprojects {
@@ -207,7 +207,7 @@ annotationProcessor 'com.github.bumptech.glide:compiler:4.1.1'
 
 ***
 
-## RecyclerView
+## - RecyclerView
 เพิ่มที่ build.gradle(app)
 ```
     compile 'com.android.support:recyclerview-v7:26.1.0'
