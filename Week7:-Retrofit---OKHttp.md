@@ -1,20 +1,29 @@
-### Android Network Library
+## Android Network Library
 • HttpsURLConnection (Official)<br>
 • Volley<br>
 • Retrofit + OKHttp<br>
 • Fast Android Networking<br>
 
-### * Retrofit 
+## * Retrofit 
 สามารถรองรับ Include Run in Background Thread, GSON/JACKSON, Support RxJava, Support REST Api !!!
 ```
 Background process: ทำอะไรไว้ข้างหลังได้แต่เปลืองแบต เช่น เปิดเน็ตมือถือ, นาฬิกาปลุก
 ```
-### * JSON vs XML
+## * JSON vs XML
 **JSON:** เก็บข้อมูลเป็น Key-Value ทำให้อ่านง่าย ประหยัด Bandwidth
 **XML:** เก็บข้อมูลเป็น Hierarchy Tag ทำให้อ่านยาก เปลือง Bandwidth
 
+## * RecyclerView
+```
+ประกอบด้วย
+1. RecyclerView เป็นวิวหลัก
+3. Adapter เป็นตัวจัดการวิว
+2. ItemView เป็นวิวย่อย ที่แสดงแต่ละอัน
+```
 
 ***
+***
+
 # Workshop
 ## ขออนญาติเชื่อมต่อ Internet ใน Manifest file<br>
 ```xml 
@@ -183,3 +192,99 @@ annotationProcessor 'com.github.bumptech.glide:compiler:4.1.1'
     }
 ```
 เพิ่ม UrlProfile ใน class UserProfile
+```java
+    private String urlProfile;
+
+    public String getUrlProfile() {
+        return urlProfile;
+    }
+
+    public void setUrlProfile(String urlProfile) {
+        this.urlProfile = urlProfile;
+    }
+```
+
+***
+
+## RecyclerView
+เพิ่มที่ build.gradle(app)
+```
+    compile 'com.android.support:recyclerview-v7:26.1.0'
+````
+เพิ่ม 
+```xml
+<android.support.v7.widget.RecyclerView
+     android:id="@+id/list"
+     android:layout_width="match_parent"
+     android:layout_height="0dp"
+     android:layout_marginTop="8dp"
+     android:layout_weight="1" /> 
+```
+สร้าง class **PostAdapter** ไว้เป็นแหล่งข้อมูลของ RecyclerView
+```java
+
+class Holder extends RecyclerView.ViewHolder{
+
+    public ImageView image;
+
+    public Holder(View itemView){
+        super(itemView);
+        image = (ImageView) itemView.findViewById(R.id.image);  //เอา image ผูก holder
+    }
+}
+
+public class PostAdapter extends RecyclerView.Adapter<Holder>{
+    private Context context;   //Adapter ของ Holder
+
+    //ข้อมูล
+    String[] data = {
+            "https://raw.githubusercontent.com/iangkub/gitdemo/master/nature/n1.jpg",
+            "https://raw.githubusercontent.com/iangkub/gitdemo/master/nature/n2.jpg",
+            "https://raw.githubusercontent.com/iangkub/gitdemo/master/nature/n3.jpg",
+            "https://raw.githubusercontent.com/iangkub/gitdemo/master/nature/n4.jpg",
+            "https://raw.githubusercontent.com/iangkub/gitdemo/master/nature/n5.jpg"
+
+    };
+
+    //รับ context จากหน้า main
+    public PostAdapter(Context context) {
+        this.context=context;
+    }
+
+    //Holder item มาจากไหนเอา itemView ยัดใส่
+    @Override
+    public Holder onCreateViewHolder(ViewGroup parent, int viewType) {
+        LayoutInflater inflater =
+                LayoutInflater.from(parent.getContext());
+        View itemView =
+                inflater.inflate(R.layout.post_item, null, false);
+
+        Holder holder = new Holder(itemView); //วิธีนี้จะใช้ memory เท่าที่แสดงบนหน้าจอ ประหยัด!!!
+        return holder;
+    }
+
+    @Override
+    public void onBindViewHolder(Holder holder, int position) {
+        ImageView image = holder.image;
+        Glide.with(context).load(data[position]).into(image); //ยัดรูปลง Holder
+
+    }
+
+    //บอกว่าเรามีข้อมูลเท่าไหร่
+    @Override
+    public int getItemCount() {
+        return data.length;
+    }
+
+}
+
+```
+ที่หน้า main ใน onCreate
+```java
+   //ส่ง context ไป PostAdapter
+   PostAdapter postAdapter = new PostAdapter(this);
+
+   RecyclerView recyclerView = (RecyclerView) findViewById(R.id.list);
+   recyclerView.setLayoutManager(new GridLayoutManager(this,3));    //แบ่งซ้ายไปขวา 3 = 3 column (ถ้าเป็น Linear บนลงล่าง)
+   recyclerView.setAdapter(postAdapter);
+```
