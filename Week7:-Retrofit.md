@@ -163,7 +163,8 @@ public interface LazyInstagramApi {
     }
 ```
 ## - แสดงรูป Profile
-เพิ่ม build.gradle ของ Project
+ใช Library (Glide) ช่วยในการ โหลดรูปจาก Internet
+**เพิ่ม build.gradle ของ Project**
 ```
 allprojects {
      repositories {
@@ -172,7 +173,7 @@ allprojects {
      maven { url 'https://maven.google.com' }
 }
 ```
-เพิ่ม build.gradle ของ App
+**เพิ่ม build.gradle ของ App**
 ```
 compile 'com.github.bumptech.glide:glide:4.1.1'
 annotationProcessor 'com.github.bumptech.glide:compiler:4.1.1' 
