@@ -92,7 +92,7 @@ public interface LazyInstagramApi {
 ```
 เวลาเรียกดู  `getUserProfile("nature");` ใน onCreate
 ### แต่!!!! 
-จะเอามาเป็น String ยาวๆดังนั้นเปลี่ยน โดยการสร้าง class UserProfile โดยเป็น สิ่งที่เรียกต้องเป็น subset Json 
+จะเอามาเป็น String ยาวๆดังนั้นเปลี่ยน โดยการสร้าง class UserProfile สิ่งที่เรียกต้องเป็น subset ใน Json file และใช้ชื่อตัวแปรตรงกัน 
 
 **สร้าง class UserProfile**
 ```java
