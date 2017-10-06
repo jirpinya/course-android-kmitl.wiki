@@ -117,6 +117,7 @@ public interface LazyInstagramApi {
     @GET("/getProfile")
     Call<UserProfile> getProfile(@Query("user") String user);
     //จาก Call<String> getProfile(@Query("user") String userName);
+    //ผลลัพธ์เป็น Object
 }
 ```
 
