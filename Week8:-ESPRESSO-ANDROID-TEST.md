@@ -1,0 +1,8 @@
+![](https://image.slidesharecdn.com/automation-test-for-mobile-android-160523150403/95/automation-test-for-android-14-638.jpg?cb=1464016258)
+
+
+### Unit test 
+เป็นการ test functional ของระบบในแต่ละส่วนย่อยๆเพื่อให้แน่ใจว่าแต่ละส่วนทำงานได้ถูกต้อง
+### Integration test 
+เป็นการนำแต่ละ unit มาประกอบกันและทดสอบการติดต่อระหว่าง unit ว่าสามารถทำงานได้ถูกต้อง
+End to end test เป็นการทดสอบระบบในภาพรวมโดยนำแต่ละส่วนของระบบมาประกอบกันให้สมบูรณ์ และทดสอบระบบประหนึ่งเป็น ผู้ใช้ของระบบ
