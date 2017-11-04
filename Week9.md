@@ -61,19 +61,129 @@ protected void onCreate(Bundle savedInstanceState) {
 
 
 ***
+# RoomDatabase
 
-องค์ประกอบหลักของ Room มี 3 ส่วนได้แก่
-**- Entity** คือ คลาสของฟิลด์ข้อมูลที่ต้องการจะเก็บลงในฐานข้อมูล ซึ่งจะอยู่ในรูปของ POJO นั้นเอง
-**- DAO** คือ คลาสที่เอาไว้กำหนดวิธีการที่เข้าถึงฐานข้อมูลโดยใช้ SQL Command ในการผูกคำสั่งเข้ากับแต่ละ method เช่น การเพิ่ม/ลบ หรือแก้ไข ข้อมูล
-**- Database** คือ คลาสที่เอาไว้สร้างฐานข้อมูล ซึ่งจะมีการกำหนดรายการ Entity, หมายเลขเวอร์ชันของฐานข้อมูล และรายการของ DAO
+### องค์ประกอบหลักของ Room มี 3 ส่วนได้แก่
+- **Entity** คือ คลาสของฟิลด์ข้อมูลที่ต้องการจะเก็บลงในฐานข้อมูล ซึ่งจะอยู่ในรูปของ POJO นั้นเอง
+- **DAO** คือ คลาสที่กำหนดการกระทำที่เกี่ยวข้องกับฐานข้อมูลเช่น การเพิ่ม/ลบ/อัพเดท และการ Query ของข้อมูล 
+          ซึ่งจะต้องใช้ Annotation ในการระบุการกระทำได้แก่ @Insert, @Delete, @Update และ @Query
+- **Database** คือ คลาสที่เอาไว้สร้างฐานข้อมูล ซึ่งจะมีการกำหนดรายการ Entity, หมายเลขเวอร์ชันของฐานข้อมูล และรายการของ DAO
 
-Room Database :
-Data Access Objects : เก็บว่าเราจะทำอะไรกับ Entity ตัวนี้บ้าง
+![](https://cdn-images-1.medium.com/max/1000/1*nPLp8XsB7e529f82XgddyA.png)
+
+### ตัวอย่างจาก RoomDemo
+**Database** :MessageDB.class
 ```java
-@Database(entities = {UserInfo.class}, version = 1)
-public abstract class UserInfoDatabase  extends RoomDatabase{
-    public abstract UserInfoDAO userInfoRoomDAO();
-}
+@Database(entities = {MessageInfo.class}, version = 1)    //entities = {class ที่จะเก็บData}
 
-//entities = {class ที่จะเก็บData}
+public abstract class MessageDB extends RoomDatabase {
+    public abstract MessageInfoDAO getMessageInfoDAO();
+}
+```
+**Entity** :MessageInfoDAO.class
+```java
+@Entity(tableName = "MESSAGE_INFO")
+
+class MessageInfo {
+
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+
+    @ColumnInfo(name = "TEXT")
+    private String text;
+
+    @ColumnInfo(name = "TIME")
+    private String time;
+
+    @Override
+    public String toString(){
+        return String.format("%s :: %s", text, time);
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public String getTime() {
+        return time;
+    }
+
+    public void setTime(String time) {
+        this.time = time;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+}
+```
+**DAO** :MessageInfoDAO.class
+```java
+@Dao
+interface MessageInfoDAO {
+
+    @Insert
+    void insert(MessageInfo message);
+
+    @Query("SELECT * FROM MESSAGE_INFO")
+    List<MessageInfo> findAll();
+}
+```
+**MainActivity**
+```java
+public class MainActivity extends AppCompatActivity implements View.OnClickListener {
+
+    private MessageDB messageDB;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        messageDB = Room.databaseBuilder(this,
+                MessageDB.class, "MESSAGE")
+                .build();
+
+        new AsyncTask<Void, Void, MessageInfo>() {
+            @Override
+            protected MessageInfo doInBackground(Void... params) {
+                MessageInfo messageInfo = new MessageInfo();
+                messageInfo.setText("Hello");
+                messageInfo.setTime(new Date().toString());
+                messageDB.getMessageInfoDAO().insert(messageInfo);
+                return null;
+            }
+        }.execute();
+
+        Button showMessagesButton = findViewById(R.id.showMessageBtn);
+        showMessagesButton.setOnClickListener(this);
+    }
+
+    @Override
+    public void onClick(View view) {
+        new AsyncTask<Void, Void, List<MessageInfo>>() {
+            @Override
+            protected List<MessageInfo> doInBackground(Void... voids) {
+                List<MessageInfo> result = messageDB.getMessageInfoDAO().findAll();
+                return result;
+            }
+
+            @Override
+            protected void onPostExecute(List<MessageInfo> messageInfos) {
+                ArrayAdapter<MessageInfo> adapter = new ArrayAdapter<MessageInfo>(MainActivity.this,
+                        android.R.layout.simple_list_item_1, messageInfos);
+                ListView messageInfoList = findViewById(R.id.messageList);
+                messageInfoList.setAdapter(adapter);
+            }
+        }.execute();
+    }
+}
 ```
