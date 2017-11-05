@@ -72,7 +72,11 @@ protected void onCreate(Bundle savedInstanceState) {
 ![](https://cdn-images-1.medium.com/max/1000/1*nPLp8XsB7e529f82XgddyA.png)
 
 ### ตัวอย่างจาก RoomDemo
-**Database** :MessageDB.class
+**Database** :MessageDB.class<br>
+- Class ที่เราจะเอาไว้สั่งให้สร้างฐานข้อมูลนั้นต้อง Extends RoomDatabase แล้วเรียกใช้งาน @database
+- เก็บ entities เพื่อบอกว่าฐานข้อมูลนี้จะเก็บอะไรบ้างในตัวอย่างเรากำหนดให้เก็บ Class MessageInfo
+- version = 1 คือการกำหนดเวอร์ชั่นของฐานข้อมูลนี้
+- ประกาศ abstract class ที่เป็น DAO ไว้เรียกใช้งาน
 ```java
 @Database(entities = {MessageInfo.class}, version = 1)    //entities = {class ที่จะเก็บData}
 
@@ -81,6 +85,7 @@ public abstract class MessageDB extends RoomDatabase {
 }
 ```
 **Entity** :MessageInfoDAO.class
+- Entity คือส่วนที่บอกว่า Class นี้เป็นตารางของฐานข้อมูลโดยกำหนด @Entity ให้กับ Class นั้นๆ
 ```java
 @Entity(tableName = "MESSAGE_INFO")
 
@@ -126,6 +131,9 @@ class MessageInfo {
 }
 ```
 **DAO** :MessageInfoDAO.class
+- ส่วนติดต่อรับส่งข้อมูลระหว่าง Entity และ Database 
+- เป็นตัวช่วยในการตรวจสอบความถูกต้องของคำสั่ง SQL ที่เรียกใช้งาน
+- @Insert : คือคำสั่งที่เอาไว้สำหรับ inserts ข้อมูลเข้าไปยังฐานข้อมูล
 ```java
 @Dao
 interface MessageInfoDAO {
@@ -138,6 +146,10 @@ interface MessageInfoDAO {
 }
 ```
 **MainActivity**
+- Room.databaseBuilder() เพื่อสร้างฐานข้อมูลแบบถาวร ตัวแอพจะเก็บฐานข้อมูลไว้ภายในแอพพลิเคชั่น
+- AsyncTask<parameter ที่ส่งไป, ค่าProgress ไว้สำหรับแสดง, ผลลัพท์>
+- doInBackground เมธอดนี้ จะเป็นเมธอดที่ คอยทำงานเป็น Background
+- onPostExecute ถูกเรียกเมื่อการทำงานที่ Background นั้นจบลงแล้ว ส่วนมากเมธอดนี้จะเอาไว้อัพเดท set ค่าต่างๆ 
 ```java
 public class MainActivity extends AppCompatActivity implements View.OnClickListener {
 
@@ -187,3 +199,4 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     }
 }
 ```
+เพิ่มเติม: https://blog.nextzy.me/android-architecture-components-ep-1-room-persistence-library-google-i-o-17-552f0ea4593f
