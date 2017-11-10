@@ -109,14 +109,14 @@ class Calculator {
 
 ***
 
-### ______________ TEST ทำงานครอบคลุม  ______________ 
+## TEST ทำงานครอบคลุม
 ./gradlew fullCoverageReport
 ### VIEW REPORT:
  app/build/reports/jacoco/fullCoverageReport/html/**index.html**
 จะได้ประมาณนี้ ~~
 ![](http://www.lorenzobettini.it/wp-content/uploads/2017/02/jacoco-report.png)
 
-### ______________ TEST ทำงานถูกต้อง  ______________ 
+## TEST ทำงานถูกต้อง 
 list task ทั้งหมดใน gradle `./gradlew tasks`
 testDebugUnitTest `./gradlew testDebugUnitTest`
 จะได้หน้าตาประมาณนี้ ~~
