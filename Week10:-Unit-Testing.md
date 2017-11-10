@@ -2,7 +2,7 @@
 ![](http://69.164.212.71/wp-content/uploads/2015/03/Agile-Testing-Quadrants.png)
 
 ## Mobile Testing with Android
-- **UI Testing test ** :ตามโฟลที่ใช้งานจริงๆ ทำงานแล้วสำเร็จ
+- **UI Testing test** :ตามโฟลที่ใช้งานจริงๆ ทำงานแล้วสำเร็จ
 - **UI-less Testing**
 - **Unit Testing** ครอบคลุมส่วนอื่นๆที่ไม่ได้ใช้ด้วย เช็คทั้งสำเร็จ / ไม่สำเร็จ
 - **Espresso/UI Automator**
