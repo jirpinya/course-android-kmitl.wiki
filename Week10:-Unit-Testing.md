@@ -70,9 +70,54 @@ task fullCoverageReport(type: JacocoReport) {
     ])
 }
 ```
-### # RUN:<ที่ Terminal >
+### Create new Test class
+`/app/src/test/java/<package>/CalculatorTest.java`
+```java
+public class CalculatorTest {
+
+    @Test
+    public void สองบวกสองได้สี่ไงละ(){
+        //Arrange
+        Calculator calculator = new Calculator();
+        //Act
+        int result = calculator.plus(2,2);
+
+        //Assert
+        assertEquals(4, result);    //(คำตอบที่ถูก, ผลลัพท์)
+
+    }
+
+    @Test
+    public void เจ็ดบวกสองได้เก้าไงละ(){
+        Calculator calculator = new Calculator();
+        int result = calculator.plus(7,2);
+        assertEquals(9, result);   
+
+    }
+}
+
+//-------------------------------------------------------------//
+
+class Calculator {
+    public int plus(int operand1, int operand2) {
+        return operand1+operand2;
+    }
+}
+```
+- ชื่อ Test Case จะต้องบอกทำอะไร แล้วได้อะไร
+- ส่วนประกอบที่ดีประกอบด้วย 3 ส่วน(Arrange, Act, Assert)
+
+***
+
+### ______________ TEST ทำงานครอบคลุม  ______________ 
 ./gradlew fullCoverageReport
-### # VIEW REPORT:
+### VIEW REPORT:
  app/build/reports/jacoco/fullCoverageReport/html/**index.html**
 จะได้ประมาณนี้ ~~
 ![](http://www.lorenzobettini.it/wp-content/uploads/2017/02/jacoco-report.png)
+
+### ______________ TEST ทำงานถูกต้อง  ______________ 
+list task ทั้งหมดใน gradle `./gradlew tasks`
+testDebugUnitTest `./gradlew testDebugUnitTest`
+จะได้หน้าตาประมาณนี้ ~~
+![](http://www.somkiat.cc/wp-content/uploads/2016/08/robo-02.jpg)
